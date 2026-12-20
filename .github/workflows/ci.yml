@@ -1,0 +1,47 @@
+name: SafeClick CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      # Skip macOS-only Vision OCR test on Linux CI runner
+      - run: pytest -v -k "not test_email_image_ocr_redacts_secrets_and_rejects_fake_png"
+
+  extension-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JS syntax
+        run: |
+          node --check backend/app/static/app.js
+          for f in $(find extension -name '*.js'); do node --check "$f"; done
+      - name: Run offline domain_utils tests
+        run: |
+          node --input-type=module -e '
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          import { extractRegisteredDomain, evaluateUrlOffline } from "./extension/lib/domain_utils.js";
+          const brands = JSON.parse(fs.readFileSync("./extension/data/trusted_snapshot.json", "utf8"));
+          assert.equal(extractRegisteredDomain("mail.google.com").registeredDomain, "google.com");
+          assert.equal(evaluateUrlOffline("https://mail.google.com/mail/u/0/", brands).verdict_status, "trusted_official");
+          assert.ok(evaluateUrlOffline("https://google.com.fake-site.net/login", brands).risk_score >= 50);
+          assert.equal(evaluateUrlOffline("https://my-local-bakery.example/menu", brands).verdict_status, "unknown");
+          console.log("Extension offline tests passed!");
+          '

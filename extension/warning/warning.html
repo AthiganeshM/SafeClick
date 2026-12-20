@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeClick Warning — Suspicious Destination</title>
+    <link rel="stylesheet" href="warning.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <img src="../icons/icon48.png" alt="SafeClick" class="icon" />
+        <div>
+          <span id="verdict-pill" class="pill">Warning</span>
+          <h1>SafeClick paused this navigation</h1>
+        </div>
+      </div>
+
+      <p id="explanation" class="lead"></p>
+
+      <div class="compare-grid">
+        <div class="box">
+          <span class="label">Original Website</span>
+          <strong id="from-domain">—</strong>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box danger">
+          <span class="label">Destination Website</span>
+          <strong id="to-domain">—</strong>
+        </div>
+      </div>
+
+      <div class="details">
+        <div>Risk score: <strong id="score">—</strong></div>
+        <div class="mono" id="target-url">—</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="back-btn" class="safe-btn">Go Back to Safety</button>
+        <button type="button" id="continue-btn" class="risky-btn">Continue Anyway (5 min)</button>
+        <a
+          id="official-report-link"
+          class="report-link hidden"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Report to Official Channel ↗
+        </a>
+      </div>
+
+      <p class="note">
+        Do not enter passwords or download files unless you are completely sure this website is genuine.
+        HTTPS encryption does not prove company ownership.
+      </p>
+    </main>
+    <script type="module" src="warning.js"></script>
+  </body>
+</html>

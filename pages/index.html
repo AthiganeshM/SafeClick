@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeClick — Check Before You Click</title>
+    <link rel="icon" type="image/png" href="./safeclick-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-avatar-wrap">
+          <img src="./safeclick-icon.png" alt="SafeClick Logo" class="brand-avatar" />
+        </div>
+        <div>
+          <h1>SafeClick</h1>
+          <p class="tagline">Check before you click • Verify domains, spot fakes, browse safely</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Switch color theme">
+          ☀ Light
+        </button>
+        <span class="health-pill ok">Browser-Only Mode</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card hero-card">
+        <div class="mascot-stage">
+          <div id="mascot-orb" class="mascot-orb mood-idle">
+            <div class="scan-ring" aria-hidden="true"></div>
+            <img src="./safeclick-icon.png" alt="SafeClick guardian icon" class="mascot-img" />
+          </div>
+          <div class="speech-wrap">
+            <div id="mascot-bubble" class="speech-bubble">
+              Hi! I’m <strong>SafeClick</strong>. This hosted GitHub Pages edition runs 100% inside your browser — paste any link to check the real domain before clicking!
+            </div>
+            <div class="hero-stats">
+              <span class="mini-stat"><strong id="stat-brands">19</strong> verified brands</span>
+              <span class="mini-stat"><strong id="stat-scans">0</strong> scans</span>
+              <span class="mini-stat"><strong id="stat-quiz">0/4</strong> quiz score</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="tab-bar" role="tablist" aria-label="SafeClick tools">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="scanner">
+            URL Scanner
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+            Spot the Fake Quiz
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="brands">
+            Official Brands
+          </button>
+        </nav>
+      </section>
+
+      <section id="tab-scanner" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <h2>URL &amp; Official Domain Scanner</h2>
+            <p class="muted">
+              Runs locally in your browser using SafeClick’s domain engine — zero data leaves your device.
+              For full Email/OCR scanning, community reports, and moderation, run the included FastAPI backend.
+            </p>
+          </div>
+
+          <form id="scan-form" class="scan-form" autocomplete="off">
+            <input id="url-input" type="text" placeholder="https://example.com/login" required />
+            <button type="submit" class="primary-btn">Scan URL</button>
+          </form>
+
+          <div class="presets">
+            <span class="presets-label">Try a scenario:</span>
+            <button type="button" class="chip" data-url="https://google.com.fake-site.net/login">Fake Google Subdomain</button>
+            <button type="button" class="chip" data-url="https://mail.google.com/mail/u/0/">Official Gmail</button>
+            <button type="button" class="chip" data-url="https://g00gle.com/account">Lookalike g00gle.com</button>
+            <button type="button" class="chip" data-url="https://google.com@evil.example/login">@ Userinfo Trick</button>
+            <button type="button" class="chip" data-url="https://my-local-bakery.example/menu">Unknown Benign Site</button>
+          </div>
+
+          <div id="scan-error" class="alert error hidden" role="alert"></div>
+
+          <div id="scan-result" class="result-panel hidden" aria-live="polite">
+            <div class="result-top">
+              <div class="verdict-block">
+                <span id="verdict-badge" class="verdict-badge">Unknown</span>
+                <h3 id="result-domain" class="result-domain">—</h3>
+                <p id="result-explanation" class="result-explanation"></p>
+              </div>
+              <div class="score-box">
+                <div class="score-number"><span id="risk-score">0</span><small>/100</small></div>
+                <div class="score-label">Risk score</div>
+                <div class="score-bar-track"><div id="score-bar-fill" class="score-bar-fill"></div></div>
+                <div class="action-row">Action: <strong id="recommended-action">—</strong></div>
+              </div>
+            </div>
+
+            <div class="anatomy-box">
+              <div class="anatomy-head">
+                <h4>Visual URL Anatomy — Where your browser actually goes</h4>
+              </div>
+              <div id="url-anatomy" class="anatomy-track"></div>
+            </div>
+
+            <div class="indicators-section">
+              <h4>Indicators Found</h4>
+              <ul id="indicators-list" class="indicators-list"></ul>
+            </div>
+
+            <div class="result-actions">
+              <a id="official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+                Open Official Reporting Page ↗
+              </a>
+            </div>
+            <p id="honesty-note" class="honesty-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-quiz" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2>Spot the Fake — Interactive Mini-Game</h2>
+            <p class="muted">Practice spotting fake subdomains, lookalikes, and @ userinfo tricks safely.</p>
+          </div>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-bar"><div id="quiz-progress-fill" class="quiz-progress-fill"></div></div>
+            <span id="quiz-step-label" class="muted">Question 1 of 4</span>
+          </div>
+          <div class="quiz-card">
+            <p id="quiz-prompt" class="quiz-prompt"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="alert hidden" role="status"></div>
+            <div class="quiz-actions">
+              <button type="button" id="quiz-next-btn" class="primary-btn hidden">Next Question →</button>
+              <button type="button" id="quiz-restart-btn" class="ghost-btn hidden">Play Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-brands" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2>Verified Official Domains</h2>
+            <p class="muted">Bundled snapshot of official domains and verified phishing-reporting links.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="brands-table">
+              <thead>
+                <tr><th>Company</th><th>Official Domain</th><th>Report Channel</th><th>Quick Test</th></tr>
+              </thead>
+              <tbody id="brands-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>SafeClick static edition hosted on GitHub Pages — zero passwords, cookies, or browsing history collected.</p>
+    </footer>
+
+    <script type="module" src="./pages_app.js"></script>
+  </body>
+</html>

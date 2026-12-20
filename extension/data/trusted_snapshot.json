@@ -1,0 +1,21 @@
+[
+  { "company_name": "Google", "registered_domain": "google.com", "aliases": ["google", "gmail", "googlemail.com", "accounts.google.com"], "official_report_url": "https://safebrowsing.google.com/safebrowsing/report_phish/" },
+  { "company_name": "YouTube", "registered_domain": "youtube.com", "aliases": ["youtube", "youtu.be"], "official_report_url": "https://safebrowsing.google.com/safebrowsing/report_phish/" },
+  { "company_name": "Instagram", "registered_domain": "instagram.com", "aliases": ["instagram", "insta", "mail.instagram.com"], "official_report_url": "https://help.instagram.com/contact/636276399721841" },
+  { "company_name": "Microsoft", "registered_domain": "microsoft.com", "aliases": ["microsoft", "outlook", "office365", "onedrive", "live.com", "office.com", "microsoftonline.com"], "official_report_url": "https://www.microsoft.com/en-us/wdsi/support/report-unsafe-site" },
+  { "company_name": "Reddit", "registered_domain": "reddit.com", "aliases": ["reddit", "redditmail.com", "redd.it"], "official_report_url": null },
+  { "company_name": "GitHub", "registered_domain": "github.com", "aliases": ["github", "github.io"], "official_report_url": null },
+  { "company_name": "Apple", "registered_domain": "apple.com", "aliases": ["apple", "icloud.com"], "official_report_url": null },
+  { "company_name": "Amazon", "registered_domain": "amazon.com", "aliases": ["amazon", "amazon.in", "aws.amazon.com"], "official_report_url": null },
+  { "company_name": "PayPal", "registered_domain": "paypal.com", "aliases": ["paypal"], "official_report_url": null },
+  { "company_name": "LinkedIn", "registered_domain": "linkedin.com", "aliases": ["linkedin", "lnkd.in"], "official_report_url": null },
+  { "company_name": "Discord", "registered_domain": "discord.com", "aliases": ["discord", "discordapp.com"], "official_report_url": null },
+  { "company_name": "Netflix", "registered_domain": "netflix.com", "aliases": ["netflix"], "official_report_url": null },
+  { "company_name": "Facebook", "registered_domain": "facebook.com", "aliases": ["facebook", "facebookmail.com", "fb.com"], "official_report_url": null },
+  { "company_name": "X (Twitter)", "registered_domain": "x.com", "aliases": ["twitter", "twitter.com"], "official_report_url": null },
+  { "company_name": "Dropbox", "registered_domain": "dropbox.com", "aliases": ["dropbox"], "official_report_url": null },
+  { "company_name": "Adobe", "registered_domain": "adobe.com", "aliases": ["adobe"], "official_report_url": null },
+  { "company_name": "Spotify", "registered_domain": "spotify.com", "aliases": ["spotify"], "official_report_url": null },
+  { "company_name": "Steam", "registered_domain": "steampowered.com", "aliases": ["steam", "steamcommunity.com"], "official_report_url": null },
+  { "company_name": "SASTRA University", "registered_domain": "sastra.edu", "aliases": ["sastra"], "official_report_url": null }
+]

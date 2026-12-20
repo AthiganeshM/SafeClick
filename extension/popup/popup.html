@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeClick</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="SafeClick" class="logo" />
+        <div>
+          <h1>SafeClick</h1>
+          <span id="status-dot" class="status-pill checking">Checking…</span>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button type="button" id="open-email-btn" class="icon-btn" title="Open Email Phishing Scanner">
+          Email ↗
+        </button>
+        <button type="button" id="open-webapp-btn" class="icon-btn" title="Open SafeClick Web App">
+          App ↗
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <form id="scan-form" class="scan-form" autocomplete="off">
+        <input id="url-input" type="text" placeholder="https://example.com" required />
+        <button type="submit" id="scan-btn" class="primary-btn">Scan</button>
+      </form>
+
+      <div id="error-box" class="alert error hidden" role="alert"></div>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <span id="verdict-badge" class="verdict-badge">Unknown</span>
+            <h2 id="domain-title" class="domain-title">—</h2>
+          </div>
+          <div class="score-pill">
+            <span id="risk-score">0</span><small>/100</small>
+          </div>
+        </div>
+
+        <div class="bar-track"><div id="bar-fill" class="bar-fill"></div></div>
+        <p id="explanation" class="explanation"></p>
+
+        <div class="meta-row">
+          <span>Brand: <strong id="meta-brand">None</strong></span>
+          <span>Action: <strong id="meta-action">—</strong></span>
+        </div>
+
+        <ul id="indicators-list" class="indicators-list"></ul>
+
+        <div class="actions">
+          <a
+            id="official-report-link"
+            class="secondary-btn hidden"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official Report Page ↗
+          </a>
+          <button type="button" id="toggle-report-btn" class="ghost-btn">
+            Report This Site
+          </button>
+        </div>
+
+        <p id="mode-note" class="mode-note"></p>
+      </section>
+
+      <section id="report-panel" class="report-panel hidden">
+        <h3>Community Report</h3>
+        <p class="tiny">Starts as <strong>pending review</strong>. One report never auto-blocks a site.</p>
+        <form id="report-form" class="report-form">
+          <select id="report-category">
+            <option value="phishing">Phishing</option>
+            <option value="fake_login">Fake Login Page</option>
+            <option value="fake_download">Fake Download / Redirect</option>
+            <option value="scam_ad">Scam Advertisement</option>
+            <option value="impersonation">Brand Impersonation</option>
+            <option value="other">Other</option>
+          </select>
+          <input id="report-note" type="text" maxlength="300" placeholder="Optional note (no passwords!)" />
+          <button type="submit" id="submit-report-btn" class="primary-btn">Send Report</button>
+        </form>
+        <div id="report-feedback" class="alert hidden" role="status"></div>
+      </section>
+
+      <footer class="footer">
+        <label class="toggle-row">
+          <input type="checkbox" id="redirect-guard-toggle" checked />
+          <span>Warn on risky redirects</span>
+        </label>
+        <span class="tiny">Zero passwords or cookies collected</span>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+name: Deploy SafeClick to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static SafeClick web bundle
+        run: |
+          mkdir -p _site/lib _site/data
+          cp pages/index.html _site/index.html
+          cp pages/pages_app.js _site/pages_app.js
+          cp backend/app/static/styles.css _site/styles.css
+          cp backend/app/static/safeclick-icon.png _site/safeclick-icon.png
+          cp extension/lib/domain_utils.js _site/lib/domain_utils.js
+          cp extension/data/trusted_snapshot.json _site/data/trusted_snapshot.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
