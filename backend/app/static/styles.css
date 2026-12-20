@@ -1256,3 +1256,22 @@ code {
   font-size: 0.78rem;
   color: var(--muted);
 }
+
+/* Utility classes replacing inline style attributes (strict CSP compliance) */
+.mt-xs { margin-top: 8px; }
+.mt-sm { margin-top: 10px; }
+.mt-md { margin-top: 12px; }
+.mt-lg { margin-top: 14px; }
+.mt-xl { margin-top: 16px; }
+.mt-2xl { margin-top: 18px; }
+.mb-xs { margin-bottom: 6px; }
+.mb-sm { margin-bottom: 8px; }
+.sub-heading-gap { margin: 10px 0 8px; }
+.quiz-prompt-text { margin-top: 14px; font-size: 1.1rem; }
+.helper-xs { font-size: 0.8rem; }
+.admin-workspace-grid { margin-top: 18px; display: grid; gap: 18px; }
+.row-between { justify-content: space-between; }
+.admin-pass-input { flex: 1 1 180px; background: transparent; border: none; color: #f8fafc; padding: 12px 14px; }
+.override-domain-input { flex: 1 1 200px; }
+.w-auto { width: auto; }
+.w-score { width: 84px; }
