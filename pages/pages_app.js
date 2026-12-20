@@ -94,6 +94,55 @@ const QUIZ = [
     ],
     explanation: "'rn' next to each other looks like 'm' in many fonts.",
   },
+  {
+    prompt: "Which attachment in a sponsorship email is most dangerous?",
+    options: [
+      { label: "Brand_Brief.txt", correct: false },
+      { label: "Sponsorship_Offer.pdf.exe", correct: true },
+      { label: "Channel_Schedule.ics", correct: false },
+    ],
+    explanation: "Double extensions like '.pdf.exe' hide an executable program behind a harmless document name.",
+  },
+  {
+    prompt: "Which sender address is an official Reddit notification?",
+    options: [
+      { label: "Reddit <noreply@redditmail.com>", correct: true },
+      { label: "Reddit Support <help@reddit-prize-claim.example>", correct: false },
+    ],
+    explanation: "redditmail.com is Reddit's real notification mail domain; unrelated lookalike domains are red flags.",
+  },
+  {
+    prompt: "What does a mismatched Reply-To domain usually signal in an email?",
+    options: [
+      { label: "Your reply may be redirected to an attacker's inbox", correct: true },
+      { label: "The email is automatically encrypted", correct: false },
+    ],
+    explanation: "Phishers spoof the From display name and point Reply-To to a separate mailbox they control.",
+  },
+  {
+    prompt: "Which PayPal address uses a digit-lookalike phishing trick?",
+    options: [
+      { label: "https://www.paypal.com/signin", correct: false },
+      { label: "https://paypa1.com/login", correct: true },
+    ],
+    explanation: "Attackers swap the letter 'l' for the digit '1' so the URL looks genuine at a glance.",
+  },
+  {
+    prompt: "What should you do with an unknown small bakery website that shows zero warning signs?",
+    options: [
+      { label: "Block it immediately as malicious", correct: false },
+      { label: "Treat it as unknown — unfamiliar does not automatically mean dangerous", correct: true },
+    ],
+    explanation: "SafeClick separates 'unknown' from 'suspected' or 'confirmed' to avoid false positives.",
+  },
+  {
+    prompt: "Which Instagram bio strongly suggests an impersonation scam?",
+    options: [
+      { label: "Fresh sourdough baked every weekend in Chennai.", correct: false },
+      { label: "Official backup! DM for giveaway — send OTP to claim prize.", correct: true },
+    ],
+    explanation: "Real brands never ask for your OTP or password via DMs or backup giveaway accounts.",
+  },
 ];
 
 let trustedBrands = [];

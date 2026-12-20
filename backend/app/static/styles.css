@@ -1112,10 +1112,22 @@ code {
   text-decoration: underline;
 }
 
-/* Quiz */
+/* Quiz — spacious, easy-to-read sizing */
+#tab-quiz .card {
+  padding: 34px 36px;
+}
+
+#tab-quiz .section-head h2 {
+  font-size: 1.75rem;
+}
+
+#tab-quiz .section-head p {
+  font-size: 1rem;
+}
+
 .quiz-progress-bar {
-  margin-top: 14px;
-  height: 7px;
+  margin-top: 20px;
+  height: 11px;
   border-radius: 999px;
   background: var(--border);
   overflow: hidden;
@@ -1123,31 +1135,41 @@ code {
 
 .quiz-progress-fill {
   height: 100%;
-  width: 25%;
+  width: 10%;
   background: linear-gradient(90deg, var(--primary), var(--signal));
   transition: width 0.3s ease;
 }
 
+.quiz-prompt-text {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
 .quiz-options {
   display: grid;
-  gap: 9px;
-  margin-top: 12px;
+  gap: 13px;
+  margin-top: 18px;
 }
 
 .quiz-option {
   text-align: left;
   background: var(--card-soft);
   color: var(--fg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 1rem;
+  line-height: 1.4;
   cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
 }
 
 .quiz-option:hover:not(:disabled) {
   border-color: var(--primary);
+  transform: translateY(-1px);
 }
 
 .quiz-option.correct {
@@ -1158,6 +1180,23 @@ code {
 .quiz-option.wrong {
   border-color: var(--lvl-high);
   background: color-mix(in srgb, var(--lvl-high) 14%, var(--card));
+}
+
+#quiz-step-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+#quiz-feedback {
+  font-size: 0.98rem;
+  padding: 15px 18px;
+  margin-top: 16px;
+}
+
+#quiz-next-btn,
+#quiz-restart-btn {
+  padding: 13px 24px;
+  font-size: 1rem;
 }
 
 /* Admin Moderation */
@@ -1267,7 +1306,7 @@ code {
 .mb-xs { margin-bottom: 6px; }
 .mb-sm { margin-bottom: 8px; }
 .sub-heading-gap { margin: 10px 0 8px; }
-.quiz-prompt-text { margin-top: 14px; font-size: 1.1rem; }
+.quiz-prompt-text { margin-top: 20px; font-size: 1.4rem; }
 .helper-xs { font-size: 0.8rem; }
 .admin-workspace-grid { margin-top: 18px; display: grid; gap: 18px; }
 .row-between { justify-content: space-between; }
