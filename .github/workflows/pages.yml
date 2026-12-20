@@ -30,6 +30,7 @@ jobs:
           cp backend/app/static/styles.css _site/styles.css
           cp backend/app/static/safeclick-icon.png _site/safeclick-icon.png
           cp extension/lib/domain_utils.js _site/lib/domain_utils.js
+          cp pages/lib/email_social.js _site/lib/email_social.js
           cp extension/data/trusted_snapshot.json _site/data/trusted_snapshot.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

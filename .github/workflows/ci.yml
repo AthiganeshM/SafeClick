@@ -31,6 +31,8 @@ jobs:
       - name: Check JS syntax
         run: |
           node --check backend/app/static/app.js
+          node --check pages/pages_app.js
+          node --check pages/lib/email_social.js
           for f in $(find extension -name '*.js'); do node --check "$f"; done
       - name: Run offline domain_utils tests
         run: |

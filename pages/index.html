@@ -18,7 +18,7 @@
         </div>
         <div>
           <h1>SafeClick</h1>
-          <p class="tagline">Check before you click • Verify domains, spot fakes, browse safely</p>
+          <p class="tagline">Check before you click • URLs, emails, social profiles &amp; more</p>
         </div>
       </div>
       <div class="header-actions">
@@ -38,7 +38,7 @@
           </div>
           <div class="speech-wrap">
             <div id="mascot-bubble" class="speech-bubble">
-              Hi! I’m <strong>SafeClick</strong>. This hosted GitHub Pages edition runs 100% inside your browser — paste any link to check the real domain before clicking!
+              Hi! I’m <strong>SafeClick</strong>. Scan suspicious links, phishing emails, <code>.eml</code> files, and fake Instagram profiles right inside your browser — zero data leaves your device!
             </div>
             <div class="hero-stats">
               <span class="mini-stat"><strong id="stat-brands">19</strong> verified brands</span>
@@ -52,6 +52,12 @@
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="scanner">
             URL Scanner
           </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="email">
+            Email Scanner
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">
+            Social Check
+          </button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
             Spot the Fake Quiz
           </button>
@@ -61,13 +67,13 @@
         </nav>
       </section>
 
+      <!-- URL Scanner -->
       <section id="tab-scanner" class="tab-panel">
         <div class="card">
           <div class="section-head">
             <h2>URL &amp; Official Domain Scanner</h2>
             <p class="muted">
-              Runs locally in your browser using SafeClick’s domain engine — zero data leaves your device.
-              For full Email/OCR scanning, community reports, and moderation, run the included FastAPI backend.
+              Runs 100% inside your browser — check registered domains, lookalikes, punycode, and <code>@</code> userinfo tricks instantly.
             </p>
           </div>
 
@@ -78,11 +84,11 @@
 
           <div class="presets">
             <span class="presets-label">Try a scenario:</span>
-            <button type="button" class="chip" data-url="https://google.com.fake-site.net/login">Fake Google Subdomain</button>
-            <button type="button" class="chip" data-url="https://mail.google.com/mail/u/0/">Official Gmail</button>
-            <button type="button" class="chip" data-url="https://g00gle.com/account">Lookalike g00gle.com</button>
-            <button type="button" class="chip" data-url="https://google.com@evil.example/login">@ Userinfo Trick</button>
-            <button type="button" class="chip" data-url="https://my-local-bakery.example/menu">Unknown Benign Site</button>
+            <button type="button" class="chip url-chip" data-url="https://google.com.fake-site.net/login">Fake Google Subdomain</button>
+            <button type="button" class="chip url-chip" data-url="https://mail.google.com/mail/u/0/">Official Gmail</button>
+            <button type="button" class="chip url-chip" data-url="https://g00gle.com/account">Lookalike g00gle.com</button>
+            <button type="button" class="chip url-chip" data-url="https://google.com@evil.example/login">@ Userinfo Trick</button>
+            <button type="button" class="chip url-chip" data-url="https://my-local-bakery.example/menu">Unknown Benign Site</button>
           </div>
 
           <div id="scan-error" class="alert error hidden" role="alert"></div>
@@ -124,6 +130,170 @@
         </div>
       </section>
 
+      <!-- Email Phishing Scanner (Pure Browser JS) -->
+      <section id="tab-email" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2>Email Phishing &amp; Fake Sponsorship Scanner</h2>
+            <p class="muted">
+              Runs 100% in your browser — paste email details or drop a <code>.eml</code> file.
+              Passwords/OTPs are automatically redacted and never stored.
+            </p>
+          </div>
+
+          <div class="presets">
+            <span class="presets-label">Try an email scenario:</span>
+            <button type="button" class="chip email-chip" data-email="sponsorship">Fake YouTube Sponsorship</button>
+            <button type="button" class="chip email-chip" data-email="google_alert">Fake Google Alert</button>
+            <button type="button" class="chip email-chip" data-email="reddit_real">Official Reddit Mail</button>
+          </div>
+
+          <form id="email-form" class="report-form" autocomplete="off">
+            <div class="email-grid">
+              <div>
+                <label for="email-from">From header</label>
+                <input id="email-from" type="text" placeholder="Google Security <alert@evil.example>" />
+              </div>
+              <div>
+                <label for="email-reply-to">Reply-To (optional)</label>
+                <input id="email-reply-to" type="text" placeholder="other-inbox@example.com" />
+              </div>
+            </div>
+            <label for="email-subject">Subject</label>
+            <input id="email-subject" type="text" placeholder="Urgent: verify your account within 24 hours" />
+            <label for="email-body">Email body text</label>
+            <textarea id="email-body" rows="5" maxlength="50000" placeholder="Paste email text here (never enter real passwords or OTPs)."></textarea>
+            <div class="email-grid">
+              <div>
+                <label for="email-attachments">Attachment filename(s), comma-separated</label>
+                <input id="email-attachments" type="text" placeholder="Contract.pdf.exe, media_kit.zip" />
+              </div>
+              <div>
+                <label for="eml-file-input">Or upload a <code>.eml</code> file (read-only)</label>
+                <input id="eml-file-input" type="file" accept=".eml,message/rfc822" class="file-input" />
+              </div>
+            </div>
+            <div class="result-actions">
+              <button type="submit" class="primary-btn">Scan Email</button>
+              <button type="button" id="email-clear-btn" class="ghost-btn">Clear</button>
+            </div>
+          </form>
+
+          <p class="honesty-note" style="margin-top:10px;">
+            Note: Screenshot Vision OCR runs locally on macOS via the included FastAPI backend in the GitHub repo (GitHub Pages only runs static JavaScript).
+          </p>
+
+          <div id="email-privacy-banner" class="alert info hidden" role="status"></div>
+          <div id="email-result" class="result-panel hidden" aria-live="polite">
+            <div id="email-warning-banner" class="warning-banner hidden" role="alert"></div>
+            <div class="result-top">
+              <div class="verdict-block">
+                <span id="email-verdict-badge" class="verdict-badge">Unknown</span>
+                <h3 id="email-sender-title" class="result-domain">—</h3>
+                <p id="email-explanation" class="result-explanation"></p>
+              </div>
+              <div class="score-box">
+                <div class="score-number"><span id="email-risk-score">0</span><small>/100</small></div>
+                <div class="score-label">Phishing risk</div>
+                <div class="score-bar-track"><div id="email-score-bar-fill" class="score-bar-fill"></div></div>
+                <div class="action-row">Action: <strong id="email-action">—</strong></div>
+              </div>
+            </div>
+            <div class="indicators-section">
+              <h4>Email Warning Indicators</h4>
+              <ul id="email-indicators-list" class="indicators-list"></ul>
+            </div>
+            <div id="email-links-section" class="indicators-section hidden">
+              <h4>Embedded Links Checked (non-clickable for safety)</h4>
+              <ul id="email-links-list" class="indicators-list"></ul>
+            </div>
+            <div id="email-attachments-section" class="indicators-section hidden">
+              <h4>Attachment Filenames Checked (never executed)</h4>
+              <ul id="email-attachments-list" class="indicators-list"></ul>
+            </div>
+            <div class="result-actions">
+              <a id="email-official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+                Open Official Reporting Page ↗
+              </a>
+            </div>
+            <p id="email-note" class="honesty-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social / Instagram Check (Pure Browser JS) -->
+      <section id="tab-social" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2>Instagram &amp; Social Impersonation Check</h2>
+            <p class="muted">
+              Check handles, giveaway/scam bios, and bio links in pure browser JS — never scrapes behind Instagram logins.
+            </p>
+          </div>
+
+          <div class="presets">
+            <span class="presets-label">Try a scenario:</span>
+            <button type="button" class="chip social-chip" data-social="creator_scam">Fake Creator Giveaway</button>
+            <button type="button" class="chip social-chip" data-social="brand_scam">Fake PayPal Support</button>
+            <button type="button" class="chip social-chip" data-social="normal_page">Normal Personal Account</button>
+          </div>
+
+          <form id="social-form" class="report-form" autocomplete="off">
+            <div class="email-grid">
+              <div>
+                <label for="social-handle">Username or Instagram Profile URL</label>
+                <input id="social-handle" type="text" placeholder="@example_official_backup" required />
+              </div>
+              <div>
+                <label for="social-compare">Compare to real handle (optional)</label>
+                <input id="social-compare" type="text" placeholder="@realcreator" />
+              </div>
+            </div>
+            <div class="email-grid">
+              <div>
+                <label for="social-display">Display name (optional)</label>
+                <input id="social-display" type="text" placeholder="Official Support Team" />
+              </div>
+              <div>
+                <label for="social-link">External link in bio (optional)</label>
+                <input id="social-link" type="text" placeholder="https://suspicious-link.example" />
+              </div>
+            </div>
+            <label for="social-bio">Public bio text (optional)</label>
+            <textarea id="social-bio" rows="3" maxlength="2000" placeholder="Paste public bio description here."></textarea>
+            <button type="submit" class="primary-btn">Check Account Indicators</button>
+          </form>
+
+          <div id="social-error" class="alert error hidden" role="alert"></div>
+          <div id="social-result" class="result-panel hidden" aria-live="polite">
+            <div class="result-top">
+              <div class="verdict-block">
+                <span id="social-verdict-badge" class="verdict-badge">Unknown</span>
+                <h3 id="social-username-title" class="result-domain">—</h3>
+                <p id="social-explanation" class="result-explanation"></p>
+              </div>
+              <div class="score-box">
+                <div class="score-number"><span id="social-risk-score">0</span><small>/100</small></div>
+                <div class="score-label">Impersonation risk</div>
+                <div class="score-bar-track"><div id="social-score-bar-fill" class="score-bar-fill"></div></div>
+                <div class="action-row">Action: <strong id="social-action">—</strong></div>
+              </div>
+            </div>
+            <div class="indicators-section">
+              <h4>Indicators Found</h4>
+              <ul id="social-indicators-list" class="indicators-list"></ul>
+            </div>
+            <div class="result-actions">
+              <a id="social-official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+                Open Instagram Impersonation Report Form ↗
+              </a>
+            </div>
+            <p id="social-note" class="honesty-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz -->
       <section id="tab-quiz" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
@@ -146,6 +316,7 @@
         </div>
       </section>
 
+      <!-- Brands -->
       <section id="tab-brands" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
