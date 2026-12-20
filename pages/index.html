@@ -1,333 +1,359 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SafeClick — Check Before You Click</title>
+    <title>SafeClick — Check a link before you click it</title>
     <link rel="icon" type="image/png" href="./safeclick-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="bg-glow" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-
     <header class="site-header">
-      <div class="brand">
+      <a href="#scanner" class="brand">
         <div class="brand-avatar-wrap">
           <img src="./safeclick-icon.png" alt="SafeClick Logo" class="brand-avatar" />
         </div>
-        <div>
-          <h1>SafeClick</h1>
-          <p class="tagline">Check before you click • URLs, emails, social profiles &amp; more</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Switch color theme">
-          ☀ Light
+        <span class="brand-wordmark">SafeClick</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="pill-nav" role="tablist" aria-label="SafeClick navigation">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="scanner">Scan</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="email">Email</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">Social</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="brands">Brands</button>
+        </nav>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Switch between light and dark theme" title="Toggle theme">
+          ☀
         </button>
-        <span class="health-pill ok">Browser-Only Mode</span>
       </div>
     </header>
 
     <main class="container">
-      <section class="card hero-card">
-        <div class="mascot-stage">
-          <div id="mascot-orb" class="mascot-orb mood-idle">
-            <div class="scan-ring" aria-hidden="true"></div>
-            <img src="./safeclick-icon.png" alt="SafeClick guardian icon" class="mascot-img" />
-          </div>
-          <div class="speech-wrap">
-            <div id="mascot-bubble" class="speech-bubble">
-              Hi! I’m <strong>SafeClick</strong>. Scan suspicious links, phishing emails, <code>.eml</code> files, and fake Instagram profiles right inside your browser — zero data leaves your device!
-            </div>
-            <div class="hero-stats">
-              <span class="mini-stat"><strong id="stat-brands">19</strong> verified brands</span>
-              <span class="mini-stat"><strong id="stat-scans">0</strong> scans</span>
-              <span class="mini-stat"><strong id="stat-quiz">0/4</strong> quiz score</span>
-            </div>
-          </div>
-        </div>
-
-        <nav class="tab-bar" role="tablist" aria-label="SafeClick tools">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="scanner">
-            URL Scanner
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="email">
-            Email Scanner
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">
-            Social Check
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
-            Spot the Fake Quiz
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="brands">
-            Official Brands
-          </button>
-        </nav>
-      </section>
-
-      <!-- URL Scanner -->
+      <!-- TAB 1: SCAN (Hero + Circular Ring Result + 3 Pillars) -->
       <section id="tab-scanner" class="tab-panel">
-        <div class="card">
-          <div class="section-head">
-            <h2>URL &amp; Official Domain Scanner</h2>
-            <p class="muted">
-              Runs 100% inside your browser — check registered domains, lookalikes, punycode, and <code>@</code> userinfo tricks instantly.
+        <div class="hero-card">
+          <div class="hero-grid-overlay" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <span class="eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Your digital safety partner
+            </span>
+
+            <h1 class="hero-title">
+              Check a link <span class="highlight">before<br />you click it.</span>
+            </h1>
+
+            <p class="hero-sub">
+              SafeClick warns you about fake sites before they cost you an account. Paste a website address to get a risk level and the reasons, in plain words.
             </p>
+
+            <form id="scan-form" class="hero-scan-form" autocomplete="off">
+              <label for="url-input" class="sr-only">Website address to scan</label>
+              <input id="url-input" type="text" placeholder="example.com/page" required />
+              <button type="submit" class="cta-btn">Scan address</button>
+            </form>
+
+            <div class="trust-bullets">
+              <span class="trust-bullet"><span class="trust-check">✓</span> Checked in your browser</span>
+              <span class="trust-bullet"><span class="trust-check">✓</span> The page is never opened</span>
+              <span class="trust-bullet"><span class="trust-check">✓</span> Reasons in plain words</span>
+            </div>
+
+            <hr class="hero-divider" />
+
+            <div class="hero-presets">
+              <span class="hero-presets-label">Or try a made-up example:</span>
+              <div class="chip-row">
+                <button type="button" class="hero-chip url-chip" data-url="https://mail.google.com">https://mail.google.com</button>
+                <button type="button" class="hero-chip url-chip" data-url="https://google.com.fake-site.net">https://google.com.fake-site.net</button>
+                <button type="button" class="hero-chip url-chip" data-url="https://g00gle.com">https://g00gle.com</button>
+                <button type="button" class="hero-chip url-chip" data-url="http://192.168.1.10/login">http://192.168.1.10/login</button>
+                <button type="button" class="hero-chip url-chip" data-url="https://my-small-blog-example.org">https://my-small-blog-example.org</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="scan-error" class="alert error hidden" role="alert"></div>
+
+        <!-- Risk Result Card -->
+        <article id="scan-result" class="result-card hidden" aria-live="polite">
+          <div id="result-banner" class="result-banner tier-safe">
+            <div class="result-banner-left">
+              <div id="tier-icon-box" class="tier-icon-box tier-safe-text">✓</div>
+              <div>
+                <div id="tier-eyebrow" class="tier-eyebrow tier-safe-text">No warning signs</div>
+                <h2 id="result-headline" class="result-headline">Looks clear</h2>
+                <p id="result-domain-mono" class="result-domain-mono">—</p>
+              </div>
+            </div>
+            <div class="ring-wrap">
+              <div class="score-ring-box">
+                <svg class="score-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="ring-track" cx="50" cy="50" r="42" />
+                  <circle id="ring-progress" class="ring-progress" cx="50" cy="50" r="42" />
+                </svg>
+                <div class="ring-center">
+                  <span id="risk-score" class="ring-number">0</span>
+                  <span class="ring-sub">of 100</span>
+                </div>
+              </div>
+              <span class="ring-caption">Risk score</span>
+            </div>
           </div>
 
-          <form id="scan-form" class="scan-form" autocomplete="off">
-            <input id="url-input" type="text" placeholder="https://example.com/login" required />
-            <button type="submit" class="primary-btn">Scan URL</button>
-          </form>
-
-          <div class="presets">
-            <span class="presets-label">Try a scenario:</span>
-            <button type="button" class="chip url-chip" data-url="https://google.com.fake-site.net/login">Fake Google Subdomain</button>
-            <button type="button" class="chip url-chip" data-url="https://mail.google.com/mail/u/0/">Official Gmail</button>
-            <button type="button" class="chip url-chip" data-url="https://g00gle.com/account">Lookalike g00gle.com</button>
-            <button type="button" class="chip url-chip" data-url="https://google.com@evil.example/login">@ Userinfo Trick</button>
-            <button type="button" class="chip url-chip" data-url="https://my-local-bakery.example/menu">Unknown Benign Site</button>
+          <div id="risk-scale" class="risk-scale" aria-label="Five-tier risk scale">
+            <div class="scale-seg seg-safe" data-tier="safe"><div class="scale-bar"></div><span class="scale-label">0–19</span></div>
+            <div class="scale-seg seg-low" data-tier="low"><div class="scale-bar"></div><span class="scale-label">20–39</span></div>
+            <div class="scale-seg seg-medium" data-tier="medium"><div class="scale-bar"></div><span class="scale-label">40–69</span></div>
+            <div class="scale-seg seg-high" data-tier="high"><div class="scale-bar"></div><span class="scale-label">70–89</span></div>
+            <div class="scale-seg seg-critical" data-tier="critical"><div class="scale-bar"></div><span class="scale-label">90–100</span></div>
           </div>
 
-          <div id="scan-error" class="alert error hidden" role="alert"></div>
+          <div class="result-body">
+            <div class="why-col">
+              <h3 class="sub-heading">Why</h3>
+              <ul id="indicators-list" class="reason-list"></ul>
+              <div id="what-to-do" class="what-to-do"></div>
 
-          <div id="scan-result" class="result-panel hidden" aria-live="polite">
-            <div class="result-top">
-              <div class="verdict-block">
-                <span id="verdict-badge" class="verdict-badge">Unknown</span>
-                <h3 id="result-domain" class="result-domain">—</h3>
-                <p id="result-explanation" class="result-explanation"></p>
+              <div class="anatomy-strip">
+                <div class="anatomy-head">
+                  <span class="sub-heading">URL Anatomy</span>
+                  <button type="button" id="copy-url-btn" class="mini-btn">Copy clean URL</button>
+                </div>
+                <div id="url-anatomy" class="anatomy-track"></div>
               </div>
-              <div class="score-box">
-                <div class="score-number"><span id="risk-score">0</span><small>/100</small></div>
-                <div class="score-label">Risk score</div>
-                <div class="score-bar-track"><div id="score-bar-fill" class="score-bar-fill"></div></div>
-                <div class="action-row">Action: <strong id="recommended-action">—</strong></div>
+
+              <div class="actions-row">
+                <a id="official-report-link" class="ghost-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+                  Report to official page ↗
+                </a>
               </div>
             </div>
 
-            <div class="anatomy-box">
-              <div class="anatomy-head">
-                <h4>Visual URL Anatomy — Where your browser actually goes</h4>
-              </div>
-              <div id="url-anatomy" class="anatomy-track"></div>
-            </div>
+            <aside class="details-card">
+              <h4>Details</h4>
+              <dl class="details-dl">
+                <div class="details-row"><dt>Site owner name</dt><dd id="meta-owner" class="mono">—</dd></div>
+                <div class="details-row"><dt>Related brand</dt><dd id="meta-brand">None</dd></div>
+                <div class="details-row"><dt>Status</dt><dd id="meta-status">Unknown</dd></div>
+                <div class="details-row"><dt>Checked</dt><dd>Pattern checks, Official list</dd></div>
+                <div class="details-row"><dt>Not checked</dt><dd>Live page content</dd></div>
+              </dl>
+              <p id="honesty-note" class="honesty-note"></p>
+            </aside>
+          </div>
+        </article>
 
-            <div class="indicators-section">
-              <h4>Indicators Found</h4>
-              <ul id="indicators-list" class="indicators-list"></ul>
-            </div>
-
-            <div class="result-actions">
-              <a id="official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
-                Open Official Reporting Page ↗
-              </a>
-            </div>
-            <p id="honesty-note" class="honesty-note"></p>
+        <!-- 3-Column Feature Pillars -->
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">✓</div>
+            <h3>What is checked</h3>
+            <p>Real registered domain (eTLD+1), visual lookalikes, punycode, subdomain tricks, <code>@</code> userinfo hides, raw IPs, emails, and social handles.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">⊘</div>
+            <h3>What stays private</h3>
+            <p>Zero passwords, OTPs, cookies, or browsing history collected. Links are never opened from our server, and pasted secrets are auto-redacted.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">!</div>
+            <h3>What it cannot do</h3>
+            <p>DNS does not prove ownership and HTTPS does not prove honesty. SafeClick highlights warning signs — it never guarantees 100% protection.</p>
           </div>
         </div>
       </section>
 
-      <!-- Email Phishing Scanner (Pure Browser JS) -->
+      <!-- TAB 2: EMAIL SCANNER -->
       <section id="tab-email" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
-            <h2>Email Phishing &amp; Fake Sponsorship Scanner</h2>
-            <p class="muted">
-              Runs 100% in your browser — paste email details or drop a <code>.eml</code> file.
-              Passwords/OTPs are automatically redacted and never stored.
-            </p>
+            <h2>Email Phishing Scanner</h2>
+            <p class="muted">Paste suspicious email details or load a <code>.eml</code> file. Checked 100% inside your browser — passwords and OTPs are auto-redacted.</p>
           </div>
 
           <div class="presets">
-            <span class="presets-label">Try an email scenario:</span>
-            <button type="button" class="chip email-chip" data-email="sponsorship">Fake YouTube Sponsorship</button>
-            <button type="button" class="chip email-chip" data-email="google_alert">Fake Google Alert</button>
-            <button type="button" class="chip email-chip" data-email="reddit_real">Official Reddit Mail</button>
+            <span class="presets-label">Try an example:</span>
+            <button type="button" class="chip email-chip" data-email="sponsorship">Fake YouTube sponsorship</button>
+            <button type="button" class="chip email-chip" data-email="google_alert">Fake Google alert</button>
+            <button type="button" class="chip email-chip" data-email="reddit_real">Official Reddit mail</button>
           </div>
 
-          <form id="email-form" class="report-form" autocomplete="off">
-            <div class="email-grid">
-              <div>
-                <label for="email-from">From header</label>
-                <input id="email-from" type="text" placeholder="Google Security <alert@evil.example>" />
-              </div>
-              <div>
-                <label for="email-reply-to">Reply-To (optional)</label>
-                <input id="email-reply-to" type="text" placeholder="other-inbox@example.com" />
-              </div>
+          <form id="email-form" class="form-stack" autocomplete="off">
+            <div class="form-grid">
+              <div class="field"><label for="email-from">From header</label><input id="email-from" type="text" placeholder="Google Security <alert@evil.example>" /></div>
+              <div class="field"><label for="email-reply-to">Reply-To (optional)</label><input id="email-reply-to" type="text" placeholder="other-inbox@example.com" /></div>
             </div>
-            <label for="email-subject">Subject</label>
-            <input id="email-subject" type="text" placeholder="Urgent: verify your account within 24 hours" />
-            <label for="email-body">Email body text</label>
-            <textarea id="email-body" rows="5" maxlength="50000" placeholder="Paste email text here (never enter real passwords or OTPs)."></textarea>
-            <div class="email-grid">
-              <div>
-                <label for="email-attachments">Attachment filename(s), comma-separated</label>
-                <input id="email-attachments" type="text" placeholder="Contract.pdf.exe, media_kit.zip" />
-              </div>
-              <div>
-                <label for="eml-file-input">Or upload a <code>.eml</code> file (read-only)</label>
-                <input id="eml-file-input" type="file" accept=".eml,message/rfc822" class="file-input" />
-              </div>
+            <div class="field"><label for="email-subject">Subject</label><input id="email-subject" type="text" placeholder="Urgent: verify your account within 24 hours" /></div>
+            <div class="field"><label for="email-body">Email body</label><textarea id="email-body" rows="5" maxlength="50000" placeholder="Paste email text here (never enter real passwords or OTPs)."></textarea></div>
+            <div class="form-grid">
+              <div class="field"><label for="email-attachments">Attachment filename(s)</label><input id="email-attachments" type="text" placeholder="Contract.pdf.exe, media_kit.zip" /></div>
+              <div class="field"><label for="eml-file-input">Or upload <code>.eml</code> (read-only)</label><input id="eml-file-input" type="file" accept=".eml,message/rfc822" class="file-input" /></div>
             </div>
-            <div class="result-actions">
-              <button type="submit" class="primary-btn">Scan Email</button>
+            <div class="actions-row">
+              <button type="submit" class="primary-btn">Scan email</button>
               <button type="button" id="email-clear-btn" class="ghost-btn">Clear</button>
             </div>
           </form>
 
-          <p class="honesty-note" style="margin-top:10px;">
-            Note: Screenshot Vision OCR runs locally on macOS via the included FastAPI backend in the GitHub repo (GitHub Pages only runs static JavaScript).
-          </p>
-
+          <p class="honesty-note" style="margin-top:10px;">Screenshot OCR runs locally on macOS via the FastAPI backend included in the GitHub repository.</p>
           <div id="email-privacy-banner" class="alert info hidden" role="status"></div>
-          <div id="email-result" class="result-panel hidden" aria-live="polite">
-            <div id="email-warning-banner" class="warning-banner hidden" role="alert"></div>
-            <div class="result-top">
-              <div class="verdict-block">
-                <span id="email-verdict-badge" class="verdict-badge">Unknown</span>
-                <h3 id="email-sender-title" class="result-domain">—</h3>
-                <p id="email-explanation" class="result-explanation"></p>
-              </div>
-              <div class="score-box">
-                <div class="score-number"><span id="email-risk-score">0</span><small>/100</small></div>
-                <div class="score-label">Phishing risk</div>
-                <div class="score-bar-track"><div id="email-score-bar-fill" class="score-bar-fill"></div></div>
-                <div class="action-row">Action: <strong id="email-action">—</strong></div>
-              </div>
-            </div>
-            <div class="indicators-section">
-              <h4>Email Warning Indicators</h4>
-              <ul id="email-indicators-list" class="indicators-list"></ul>
-            </div>
-            <div id="email-links-section" class="indicators-section hidden">
-              <h4>Embedded Links Checked (non-clickable for safety)</h4>
-              <ul id="email-links-list" class="indicators-list"></ul>
-            </div>
-            <div id="email-attachments-section" class="indicators-section hidden">
-              <h4>Attachment Filenames Checked (never executed)</h4>
-              <ul id="email-attachments-list" class="indicators-list"></ul>
-            </div>
-            <div class="result-actions">
-              <a id="email-official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
-                Open Official Reporting Page ↗
-              </a>
-            </div>
-            <p id="email-note" class="honesty-note"></p>
-          </div>
         </div>
+
+        <article id="email-result" class="result-card hidden" aria-live="polite">
+          <div id="email-banner" class="result-banner tier-safe">
+            <div class="result-banner-left">
+              <div id="email-icon-box" class="tier-icon-box tier-safe-text">✓</div>
+              <div>
+                <div id="email-eyebrow" class="tier-eyebrow tier-safe-text">No warning signs</div>
+                <h2 id="email-headline" class="result-headline">Looks clear</h2>
+                <p id="email-sender-title" class="result-domain-mono">—</p>
+              </div>
+            </div>
+            <div class="ring-wrap">
+              <div class="score-ring-box">
+                <svg class="score-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="ring-track" cx="50" cy="50" r="42" />
+                  <circle id="email-ring-progress" class="ring-progress" cx="50" cy="50" r="42" />
+                </svg>
+                <div class="ring-center"><span id="email-risk-score" class="ring-number">0</span><span class="ring-sub">of 100</span></div>
+              </div>
+              <span class="ring-caption">Risk score</span>
+            </div>
+          </div>
+
+          <div class="result-body">
+            <div class="why-col">
+              <div id="email-warning-banner" class="warning-banner hidden" role="alert"></div>
+              <h3 class="sub-heading">Why</h3>
+              <ul id="email-indicators-list" class="reason-list"></ul>
+              <div id="email-links-section" class="hidden">
+                <h3 class="sub-heading" style="margin:10px 0 8px;">Embedded links (non-clickable)</h3>
+                <ul id="email-links-list" class="reason-list"></ul>
+              </div>
+              <div id="email-attachments-section" class="hidden">
+                <h3 class="sub-heading" style="margin:10px 0 8px;">Attachment filenames (never executed)</h3>
+                <ul id="email-attachments-list" class="reason-list"></ul>
+              </div>
+              <div class="actions-row">
+                <a id="email-official-report-link" class="ghost-btn hidden" href="#" target="_blank" rel="noopener noreferrer">Open official reporting page ↗</a>
+              </div>
+            </div>
+            <aside class="details-card">
+              <h4>Summary</h4>
+              <dl class="details-dl">
+                <div class="details-row"><dt>Action</dt><dd id="email-action" class="mono">—</dd></div>
+                <div class="details-row"><dt>Status</dt><dd id="email-status">—</dd></div>
+                <div class="details-row"><dt>Links found</dt><dd id="email-link-count">0</dd></div>
+                <div class="details-row"><dt>Redacted</dt><dd id="email-redacted-count">0</dd></div>
+              </dl>
+              <p id="email-note" class="honesty-note"></p>
+            </aside>
+          </div>
+        </article>
       </section>
 
-      <!-- Social / Instagram Check (Pure Browser JS) -->
+      <!-- TAB 3: SOCIAL / INSTAGRAM CHECK -->
       <section id="tab-social" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
-            <h2>Instagram &amp; Social Impersonation Check</h2>
-            <p class="muted">
-              Check handles, giveaway/scam bios, and bio links in pure browser JS — never scrapes behind Instagram logins.
-            </p>
+            <h2>Instagram &amp; Social Check</h2>
+            <p class="muted">Paste public profile details to spot impersonation indicators. Never scrapes behind logins or judges by username alone.</p>
           </div>
-
           <div class="presets">
-            <span class="presets-label">Try a scenario:</span>
-            <button type="button" class="chip social-chip" data-social="creator_scam">Fake Creator Giveaway</button>
-            <button type="button" class="chip social-chip" data-social="brand_scam">Fake PayPal Support</button>
-            <button type="button" class="chip social-chip" data-social="normal_page">Normal Personal Account</button>
+            <span class="presets-label">Try an example:</span>
+            <button type="button" class="chip social-chip" data-social="creator_scam">Fake creator giveaway</button>
+            <button type="button" class="chip social-chip" data-social="brand_scam">Fake PayPal support</button>
+            <button type="button" class="chip social-chip" data-social="normal_page">Normal personal account</button>
           </div>
-
-          <form id="social-form" class="report-form" autocomplete="off">
-            <div class="email-grid">
-              <div>
-                <label for="social-handle">Username or Instagram Profile URL</label>
-                <input id="social-handle" type="text" placeholder="@example_official_backup" required />
-              </div>
-              <div>
-                <label for="social-compare">Compare to real handle (optional)</label>
-                <input id="social-compare" type="text" placeholder="@realcreator" />
-              </div>
+          <form id="social-form" class="form-stack" autocomplete="off">
+            <div class="form-grid">
+              <div class="field"><label for="social-handle">Username or profile URL</label><input id="social-handle" type="text" placeholder="@example_official_backup" required /></div>
+              <div class="field"><label for="social-compare">Compare to real handle (optional)</label><input id="social-compare" type="text" placeholder="@realcreator" /></div>
             </div>
-            <div class="email-grid">
-              <div>
-                <label for="social-display">Display name (optional)</label>
-                <input id="social-display" type="text" placeholder="Official Support Team" />
-              </div>
-              <div>
-                <label for="social-link">External link in bio (optional)</label>
-                <input id="social-link" type="text" placeholder="https://suspicious-link.example" />
-              </div>
+            <div class="form-grid">
+              <div class="field"><label for="social-display">Display name (optional)</label><input id="social-display" type="text" placeholder="Official Support Team" /></div>
+              <div class="field"><label for="social-link">External link in bio (optional)</label><input id="social-link" type="text" placeholder="https://suspicious-link.example" /></div>
             </div>
-            <label for="social-bio">Public bio text (optional)</label>
-            <textarea id="social-bio" rows="3" maxlength="2000" placeholder="Paste public bio description here."></textarea>
-            <button type="submit" class="primary-btn">Check Account Indicators</button>
+            <div class="field"><label for="social-bio">Public bio text (optional)</label><textarea id="social-bio" rows="3" maxlength="2000" placeholder="Paste public bio description here."></textarea></div>
+            <div><button type="submit" class="primary-btn">Check account indicators</button></div>
           </form>
-
           <div id="social-error" class="alert error hidden" role="alert"></div>
-          <div id="social-result" class="result-panel hidden" aria-live="polite">
-            <div class="result-top">
-              <div class="verdict-block">
-                <span id="social-verdict-badge" class="verdict-badge">Unknown</span>
-                <h3 id="social-username-title" class="result-domain">—</h3>
-                <p id="social-explanation" class="result-explanation"></p>
-              </div>
-              <div class="score-box">
-                <div class="score-number"><span id="social-risk-score">0</span><small>/100</small></div>
-                <div class="score-label">Impersonation risk</div>
-                <div class="score-bar-track"><div id="social-score-bar-fill" class="score-bar-fill"></div></div>
-                <div class="action-row">Action: <strong id="social-action">—</strong></div>
-              </div>
-            </div>
-            <div class="indicators-section">
-              <h4>Indicators Found</h4>
-              <ul id="social-indicators-list" class="indicators-list"></ul>
-            </div>
-            <div class="result-actions">
-              <a id="social-official-report-link" class="secondary-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
-                Open Instagram Impersonation Report Form ↗
-              </a>
-            </div>
-            <p id="social-note" class="honesty-note"></p>
-          </div>
         </div>
+
+        <article id="social-result" class="result-card hidden" aria-live="polite">
+          <div id="social-banner" class="result-banner tier-safe">
+            <div class="result-banner-left">
+              <div id="social-icon-box" class="tier-icon-box tier-safe-text">✓</div>
+              <div>
+                <div id="social-eyebrow" class="tier-eyebrow tier-safe-text">No warning signs</div>
+                <h2 id="social-headline" class="result-headline">Looks clear</h2>
+                <p id="social-username-title" class="result-domain-mono">—</p>
+              </div>
+            </div>
+            <div class="ring-wrap">
+              <div class="score-ring-box">
+                <svg class="score-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="ring-track" cx="50" cy="50" r="42" />
+                  <circle id="social-ring-progress" class="ring-progress" cx="50" cy="50" r="42" />
+                </svg>
+                <div class="ring-center"><span id="social-risk-score" class="ring-number">0</span><span class="ring-sub">of 100</span></div>
+              </div>
+              <span class="ring-caption">Risk score</span>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="why-col">
+              <h3 class="sub-heading">Why</h3>
+              <ul id="social-indicators-list" class="reason-list"></ul>
+              <div class="actions-row">
+                <a id="social-official-report-link" class="ghost-btn hidden" href="#" target="_blank" rel="noopener noreferrer">Open Instagram impersonation form ↗</a>
+              </div>
+            </div>
+            <aside class="details-card">
+              <h4>Summary</h4>
+              <dl class="details-dl">
+                <div class="details-row"><dt>Action</dt><dd id="social-action" class="mono">—</dd></div>
+                <div class="details-row"><dt>Status</dt><dd id="social-status">—</dd></div>
+              </dl>
+              <p id="social-note" class="honesty-note"></p>
+            </aside>
+          </div>
+        </article>
       </section>
 
-      <!-- Quiz -->
+      <!-- TAB 4: QUIZ -->
       <section id="tab-quiz" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
-            <h2>Spot the Fake — Interactive Mini-Game</h2>
-            <p class="muted">Practice spotting fake subdomains, lookalikes, and @ userinfo tricks safely.</p>
+            <h2>Spot the Fake Quiz</h2>
+            <p class="muted">Four quick challenges to practice spotting fake subdomains, lookalikes, and <code>@</code> tricks.</p>
           </div>
-          <div class="quiz-progress-wrap">
-            <div class="quiz-progress-bar"><div id="quiz-progress-fill" class="quiz-progress-fill"></div></div>
-            <span id="quiz-step-label" class="muted">Question 1 of 4</span>
-          </div>
-          <div class="quiz-card">
-            <p id="quiz-prompt" class="quiz-prompt"></p>
-            <div id="quiz-options" class="quiz-options"></div>
-            <div id="quiz-feedback" class="alert hidden" role="status"></div>
-            <div class="quiz-actions">
-              <button type="button" id="quiz-next-btn" class="primary-btn hidden">Next Question →</button>
-              <button type="button" id="quiz-restart-btn" class="ghost-btn hidden">Play Again</button>
-            </div>
+          <div class="quiz-progress-bar"><div id="quiz-progress-fill" class="quiz-progress-fill"></div></div>
+          <p id="quiz-step-label" class="muted" style="margin-top:8px;">Question 1 of 4</p>
+          <h3 id="quiz-prompt" class="sub-heading" style="margin-top:14px;font-size:1.1rem;"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="alert hidden" role="status"></div>
+          <div class="actions-row" style="margin-top:14px;">
+            <button type="button" id="quiz-next-btn" class="primary-btn hidden">Next question →</button>
+            <button type="button" id="quiz-restart-btn" class="ghost-btn hidden">Play again</button>
           </div>
         </div>
       </section>
 
-      <!-- Brands -->
+      <!-- TAB 5: OFFICIAL BRANDS -->
       <section id="tab-brands" class="tab-panel hidden">
         <div class="card">
           <div class="section-head">
-            <h2>Verified Official Domains</h2>
-            <p class="muted">Bundled snapshot of official domains and verified phishing-reporting links.</p>
+            <h2>Official Sites on the List</h2>
+            <p class="muted">Verified company domains and official phishing-report channels (<span id="stat-brands">19</span> records). Never invents unverified links.</p>
           </div>
           <div class="table-wrap">
             <table class="brands-table">
-              <thead>
-                <tr><th>Company</th><th>Official Domain</th><th>Report Channel</th><th>Quick Test</th></tr>
-              </thead>
+              <thead><tr><th>Company</th><th>Official Domain</th><th>Report Channel</th><th>Check</th></tr></thead>
               <tbody id="brands-tbody"></tbody>
             </table>
           </div>
@@ -336,16 +362,15 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-credit-card">
+      <div class="footer-left">
         <div class="created-by"><span>Created by</span> Athiganesh M</div>
-        <div class="contact-tags" aria-label="Contact information">
-          <span class="contact-label">Contact</span>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-pill">LinkedIn ↗</a>
-          <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="contact-pill">Gmail ↗</a>
-          <a href="https://github.com/AthiganeshM/SafeClick" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub ↗</a>
-        </div>
+        <div>SafeClick looks for warning signs. It cannot promise complete protection.</div>
       </div>
-      <p>SafeClick static edition hosted on GitHub Pages — zero passwords, cookies, or browsing history collected.</p>
+      <div class="contact-tags" aria-label="Contact information">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-pill">LinkedIn ↗</a>
+        <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="contact-pill">Gmail ↗</a>
+        <a href="https://github.com/AthiganeshM/SafeClick" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub ↗</a>
+      </div>
     </footer>
 
     <script type="module" src="./pages_app.js"></script>
