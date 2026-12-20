@@ -982,10 +982,84 @@ textarea:focus {
 .site-footer {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 20px 32px;
+  padding: 0 20px 36px;
   text-align: center;
   color: var(--muted);
   font-size: 0.82rem;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.footer-credit-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.created-by {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.created-by span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.contact-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 2px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.contact-pill:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+:root[data-theme="light"] .contact-pill {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .contact-pill:hover {
+  color: #0284c7;
 }
 
 /* Email Scanner Styles */
