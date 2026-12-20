@@ -1314,3 +1314,113 @@ code {
 .override-domain-input { flex: 1 1 200px; }
 .w-auto { width: auto; }
 .w-score { width: 84px; }
+.hero-note-end {
+  margin: 0;
+}
+
+/* Smooth Motion & Micro-Animations (respects prefers-reduced-motion) */
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px var(--hero-signal); }
+  50% { transform: scale(1.28); opacity: 0.78; box-shadow: 0 0 16px var(--hero-signal); }
+}
+
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heroShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes logoBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes reasonSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.brand-avatar-wrap {
+  animation: logoBreathe 4.2s ease-in-out infinite;
+}
+
+.eyebrow-dot {
+  animation: dotPulse 2.1s ease-in-out infinite;
+}
+
+.hero-card {
+  animation: panelReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(90deg, #5ce1a0, #7dd3fc, #5ce1a0);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroShimmer 5.5s ease-in-out infinite;
+}
+
+.tab-panel:not(.hidden) > .card,
+.tab-panel:not(.hidden) > .pillars-grid {
+  animation: panelReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.result-card:not(.hidden) {
+  animation: panelReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reason-row {
+  animation: reasonSlide 0.32s ease both;
+}
+
+.reason-row:nth-child(2) { animation-delay: 0.06s; }
+.reason-row:nth-child(3) { animation-delay: 0.12s; }
+.reason-row:nth-child(4) { animation-delay: 0.18s; }
+.reason-row:nth-child(5) { animation-delay: 0.24s; }
+
+.cta-btn,
+.primary-btn,
+.ghost-btn,
+.contact-pill,
+.hero-chip,
+.chip,
+.pillar-card,
+.quiz-option {
+  will-change: transform;
+}
+
+.cta-btn:active,
+.primary-btn:active,
+.quiz-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.score-ring-box {
+  transition: transform 0.25s ease;
+}
+
+.score-ring-box:hover {
+  transform: scale(1.04);
+}
+
+.part-pill {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.part-pill:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
