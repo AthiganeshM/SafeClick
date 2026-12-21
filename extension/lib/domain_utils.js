@@ -22,11 +22,74 @@ const LOGIN_PATH_WORDS = ["login", "signin", "sign-in", "verify", "account", "pa
 
 const CONFUSABLE_MAP = {
   "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t",
+  "\u00f8": "o", "\u0142": "l", "\u0131": "i", "\u0111": "d", "\u00df": "s",
   "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p",
   "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0456": "i",
   "\u0455": "s", "\u043a": "k", "\u043c": "m",
   "\u03b1": "a", "\u03bf": "o", "\u03c1": "p", "\u03b5": "e", "\u03b9": "i"
 };
+
+const COMMON_WORD_BRANDS = new Set(["steam", "apple"]);
+const BRAND_RISK_CONTEXT_WORDS = new Set([
+  "login", "signin", "sign", "verify", "verification", "account", "secure", "security",
+  "support", "locked", "unlock", "icloud", "trade", "offer", "wallet", "billing",
+  "refund", "payment", "reward", "giveaway", "nitro", "password", "auth", "update", "reset",
+  "claim", "community"
+]);
+
+function decodePunycodeLabel(input) {
+  const lower = String(input || "").toLowerCase();
+  if (!lower.startsWith("xn--")) return lower;
+  const encoded = lower.slice(4);
+  const base = 36, tMin = 1, tMax = 26, skew = 38, damp = 700, initialBias = 72;
+  const digitVal = (code) => {
+    if (code >= 48 && code <= 57) return code - 22;
+    if (code >= 97 && code <= 122) return code - 97;
+    return 36;
+  };
+  let n = 128, bias = initialBias, i = 0;
+  const output = [];
+  let basicEnd = encoded.lastIndexOf("-");
+  if (basicEnd < 0) basicEnd = 0;
+  for (let j = 0; j < basicEnd; j++) output.push(encoded.charCodeAt(j));
+  let idx = basicEnd > 0 ? basicEnd + 1 : 0;
+  while (idx < encoded.length) {
+    const oldi = i;
+    for (let w = 1, k = base; ; k += base) {
+      if (idx >= encoded.length) return lower;
+      const digit = digitVal(encoded.charCodeAt(idx++));
+      if (digit >= base) return lower;
+      i += digit * w;
+      const t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
+      if (digit < t) break;
+      w *= base - t;
+    }
+    const outLen = output.length + 1;
+    let delta = oldi === 0 ? Math.floor((i - oldi) / damp) : (i - oldi) >> 1;
+    delta += Math.floor(delta / outLen);
+    let k = 0;
+    for (; delta > ((base - tMin) * tMax) >> 1; k += base) {
+      delta = Math.floor(delta / (base - tMin));
+    }
+    bias = Math.floor(k + ((base - tMin + 1) * delta) / (delta + skew));
+    n += Math.floor(i / outLen);
+    i %= outLen;
+    output.splice(i++, 0, n);
+  }
+  try {
+    return String.fromCodePoint(...output);
+  } catch {
+    return lower;
+  }
+}
+
+function decodeUnicodeHostname(hostname) {
+  return String(hostname || "")
+    .toLowerCase()
+    .split(".")
+    .map(decodePunycodeLabel)
+    .join(".");
+}
 
 export function isScannableHttpUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== "string") return false;
@@ -73,8 +136,9 @@ export function extractRegisteredDomain(hostname) {
 }
 
 export function foldConfusables(label) {
+  const decomposed = String(label || "").toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
   let out = "";
-  for (const ch of String(label || "").toLowerCase()) {
+  for (const ch of decomposed) {
     out += CONFUSABLE_MAP[ch] ?? ch;
   }
   return out.replaceAll("rn", "m").replaceAll("vv", "w").replaceAll("cl", "d");
@@ -122,16 +186,20 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
 
   const brands = Array.isArray(trustedBrands) ? trustedBrands : [];
 
-  // 1. Exact official domain match
+  // 1. Exact official domain OR verified companion/mail domain alias match
   for (const brand of brands) {
     const bDomain = String(brand.registered_domain || "").toLowerCase();
-    if (registeredDomain === bDomain) {
+    const isCompanion = (brand.aliases || []).some((a) => {
+      const al = String(a).trim().toLowerCase();
+      return al.includes(".") && (registeredDomain === al || hostname === al || hostname.endsWith(`.${al}`));
+    });
+    if (registeredDomain === bDomain || isCompanion) {
       const indicators = [
         {
           code: "OFFICIAL_TRUSTED_DOMAIN",
           severity: "info",
           points: 0,
-          message: `Registered domain '${registeredDomain}' matches ${brand.company_name}'s verified official snapshot.`
+          message: `Registered domain '${registeredDomain}' matches ${brand.company_name}'s verified official record.`
         }
       ];
       if (scheme === "http") {
@@ -158,7 +226,7 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
         official_report_channel: brand.official_report_url || null,
         pending_report_count: 0,
         offline_mode: true,
-        note: "Offline local check active (backend unreachable). DNS and HTTPS do not prove ownership."
+        note: "Offline local check active. DNS and HTTPS do not prove ownership."
       };
     }
   }
@@ -168,8 +236,11 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
   let matchedBrand = null;
   let reportChannel = null;
 
+  const unicodeHost = decodeUnicodeHostname(hostname);
+  const unicodeLabels = unicodeHost.split(".");
   const regCore = registeredDomain.split(".")[0];
-  const foldedCore = foldConfusables(regCore);
+  const unicodeRegCore = unicodeLabels.length >= 2 ? unicodeLabels[unicodeLabels.length - 2] : regCore;
+  const foldedCore = foldConfusables(unicodeRegCore);
   const regTokens = splitTokens(regCore);
   const subTokens = splitTokens(subdomain);
 
@@ -177,7 +248,7 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
     const bDomain = String(brand.registered_domain || "").toLowerCase();
     const bCore = bDomain.split(".")[0];
     const aliases = (brand.aliases || []).map((a) => String(a).toLowerCase()).filter((a) => a.length >= 4 && !a.includes("."));
-    const keywords = [bCore, ...aliases];
+    const keywords = [bCore, ...aliases].filter((kw) => kw.length >= 4);
 
     if (subdomain && (subdomain === bDomain || subdomain.endsWith(`.${bDomain}`) || subdomain.includes(bDomain))) {
       matchedBrand = { company_name: brand.company_name, official_domain: bDomain };
@@ -222,7 +293,13 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
       }
     }
 
-    const kwHit = keywords.find((kw) => regTokens.includes(kw) || (kw.length >= 5 && regCore.includes(kw)));
+    const kwHit = keywords.find((kw) => {
+      if (!(regTokens.includes(kw) || (kw.length >= 5 && regCore.includes(kw)))) return false;
+      if (COMMON_WORD_BRANDS.has(kw)) {
+        return [...regTokens, ...subTokens].some((t) => BRAND_RISK_CONTEXT_WORDS.has(t));
+      }
+      return true;
+    });
     if (kwHit) {
       matchedBrand = { company_name: brand.company_name, official_domain: bDomain };
       reportChannel = brand.official_report_url || null;
@@ -282,16 +359,27 @@ export function evaluateUrlOffline(rawUrl, trustedBrands) {
   }
 
   if (matchedBrand) {
-    const matchedWords = regTokens.filter((t) => SUSPICIOUS_WORDS.has(t));
+    const hostTokens = [...regTokens, ...subTokens];
+    const matchedWords = [...new Set(hostTokens.filter((t) => SUSPICIOUS_WORDS.has(t)))];
     if (matchedWords.length > 0) {
       indicators.push({
         code: "SUSPICIOUS_BRAND_KEYWORD_PAIR",
         severity: "medium",
         points: 18,
-        message: `Domain pairs a brand name with high-pressure keyword(s): ${matchedWords.join(", ")}.`
+        message: `Hostname pairs a brand name with high-pressure keyword(s): ${matchedWords.join(", ")}.`
       });
       score += 18;
     }
+  }
+
+  if (subdomain && (subdomain.match(/\./g) || []).length >= 3) {
+    indicators.push({
+      code: "EXCESSIVE_SUBDOMAINS",
+      severity: "low",
+      points: 10,
+      message: "Hostname has unusually many subdomains, sometimes used to hide the real domain."
+    });
+    score += 10;
   }
 
   const pathLower = (parsed.pathname || "/").toLowerCase();

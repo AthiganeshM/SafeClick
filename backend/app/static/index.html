@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SafeClick — Check a link before you click it</title>
     <link rel="icon" type="image/png" href="/static/safeclick-icon.png" />
-    <link rel="stylesheet" href="/static/styles.css?v=4" />
+    <link rel="stylesheet" href="/static/styles.css?v=5" />
   </head>
   <body>
     <header class="site-header">
@@ -82,6 +82,7 @@
         <div id="scan-error" class="alert error hidden" role="alert"></div>
 
         <article id="scan-result" class="result-card hidden" aria-live="polite">
+          <div id="url-warning-banner" class="warning-banner url-warning-top hidden" role="alert"></div>
           <div id="result-banner" class="result-banner tier-safe">
             <div class="result-banner-left">
               <div id="tier-icon-box" class="tier-icon-box tier-safe-text">✓</div>
@@ -464,6 +465,6 @@
       </div>
     </footer>
 
-    <script src="/static/app.js?v=4"></script>
+    <script src="/static/app.js?v=5"></script>
   </body>
 </html>

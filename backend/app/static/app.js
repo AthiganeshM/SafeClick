@@ -346,6 +346,22 @@ async function runScan(rawInput) {
     lastScannedUrl = data.normalized_url;
     const tier = tierForScore(data.risk_score, data.verdict_status);
     document.getElementById("result-banner").className = `result-banner tier-${tier.key}`;
+    const warnBanner = document.getElementById("url-warning-banner");
+    if (data.verdict_status === "confirmed" || data.verdict_status === "verified" || data.risk_score >= 70) {
+      warnBanner.className = "warning-banner url-warning-top";
+      warnBanner.textContent = data.matched_brand && !data.is_official
+        ? `⚠ WARNING: Unauthorized website! '${data.registered_domain}' is NOT the official ${data.matched_brand.company_name} site. Do not enter passwords or download files.`
+        : `⚠ WARNING: High-risk or unauthorized website detected ('${data.registered_domain}'). Do not enter passwords or download files.`;
+      warnBanner.classList.remove("hidden");
+    } else if (data.risk_score >= 25 || (data.matched_brand && !data.is_official)) {
+      warnBanner.className = "warning-banner amber url-warning-top";
+      warnBanner.textContent = data.matched_brand && !data.is_official
+        ? `⚠ CAUTION: '${data.registered_domain}' is NOT the official ${data.matched_brand.company_name} website (${data.matched_brand.official_domain}). Verify before clicking or signing in.`
+        : `⚠ CAUTION: Suspicious signs detected on '${data.registered_domain}'. Verify this website before continuing.`;
+      warnBanner.classList.remove("hidden");
+    } else {
+      warnBanner.classList.add("hidden");
+    }
     const iconBox = document.getElementById("tier-icon-box");
     iconBox.className = `tier-icon-box tier-${tier.key}-text`;
     iconBox.textContent = tier.icon;

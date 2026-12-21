@@ -3,9 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'" />
+    <meta name="referrer" content="no-referrer" />
     <title>SafeClick — Check a link before you click it</title>
     <link rel="icon" type="image/png" href="./safeclick-icon.png" />
-    <link rel="stylesheet" href="./styles.css?v=4" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
   </head>
   <body>
     <header class="site-header">
@@ -80,6 +82,7 @@
 
         <!-- Risk Result Card -->
         <article id="scan-result" class="result-card hidden" aria-live="polite">
+          <div id="url-warning-banner" class="warning-banner url-warning-top hidden" role="alert"></div>
           <div id="result-banner" class="result-banner tier-safe">
             <div class="result-banner-left">
               <div id="tier-icon-box" class="tier-icon-box tier-safe-text">✓</div>
@@ -373,6 +376,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./pages_app.js?v=4"></script>
+    <script type="module" src="./pages_app.js?v=5"></script>
   </body>
 </html>
